@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Web</title>
+</head>
+<body>
+     <!--Campo de interação-->
+    <h2>Soma de Dois Números</h2>
+
+    <input type="number" id="num1" placeholder="Digite o primeiro número">
+    <br><br>
+
+    <input type="number" id="num2" placeholder="Digite o segundo número">
+    <br><br>
+
+    <button onclick="calcularOperacao()">Calcular</button>
+
+
+    <p id="resultado"></p>
+    <br>
+    <br>
+
+
+<!--Bloco JavaScript-->
+<script>
+     function somar(a, b) {
+            return a + b;
+        }
+
+     function subtrair(a, b) {
+            return a - b;
+        }
+
+     function multiplicar(a, b) {
+            return a * b;
+        }
+
+        function dividir(a, b) {
+                if (b === 0) {
+                    return "Erro: Divisão por zero!";
+                }
+                return a / b;
+            }
+        
+        function calcularSoma() {
+            let n1 = Number(document.getElementById("num1").value);
+            let n2 = Number(document.getElementById("num2").value);
+
+            let resultado = somar(n1, n2);
+
+            document.getElementById("resultado").innerText =
+                "Resultado da soma: " + resultado;
+        }
+
+        function calcularSubtracao() {
+            let n1 = Number(document.getElementById("num1").value);
+            let n2 = Number(document.getElementById("num2").value);
+
+            let resultado = subtrair(n1, n2);
+
+            document.getElementById("resultado").innerText =
+                "Resultado da subtração: " + resultado;
+        }
+
+        function calcularMultiplicacao() {
+            let n1 = Number(document.getElementById("num1").value);
+            let n2 = Number(document.getElementById("num2").value);
+
+            let resultado = multiplicar(n1, n2);
+
+            document.getElementById("resultado").innerText =
+                "Resultado da multiplicação: " + resultado;
+        }
+
+        function calcularDivisao() {
+            let n1 = Number(document.getElementById("num1").value);
+            let n2 = Number(document.getElementById("num2").value);
+
+            let resultado = dividir(n1, n2);
+
+            document.getElementById("resultado").innerText =
+                "Resultado da divisão: " + resultado;
+        }
+
+        function calcularOperacao() {
+            let operacao = document.getElementById("operacao").value;
+            switch(operacao) {
+                case "somar":
+                    calcularSoma();
+                    break;
+                case "subtrair":
+                    calcularSubtracao();
+                    break;
+                case "multiplicar":
+                    calcularMultiplicacao();
+                    break;
+                case "dividir":
+                    calcularDivisao();
+                    break;
+                default:
+                    document.getElementById("resultado").innerText = "Operação inválida!";
+            }
+        }
+
+</script>
+
+
+<select id="operacao">
+    <option value="somar">Somar</option>
+    <option value="subtrair">Subtrair</option>
+    <option value="multiplicar">Multiplicar</option>
+    <option value="dividir">Dividir</option>
+</select>
+
+
+</body>
+</html>
