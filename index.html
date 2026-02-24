@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de JavaScript - Lucas Arara</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        section { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        h2 { color: #2c3e50; margin-top: 0; }
+        input { padding: 8px; margin-right: 5px; border-radius: 4px; border: 1px solid #ccc; }
+        button { padding: 8px 15px; cursor: pointer; background-color: #3498db; color: white; border: none; border-radius: 4px; }
+        button:hover { background-color: #2980b9; }
+        .res { font-weight: bold; color: #e67e22; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 Laboratório de Funções JS</h1>
+
+    <section>
+        <h2>0) Soma de dois números</h2>
+        <input type="number" id="num1" placeholder="Número 1">
+        <input type="number" id="num2" placeholder="Número 2">
+        <button onclick="executarSoma()">Somar</button>
+        <span id="resultadoSoma" class="res"></span>
+    </section>
+
+    <section>
+        <h2>1) Contar Vogais</h2>
+        <input type="text" id="inputTexto" placeholder="Digite uma palavra">
+        <button onclick="executarVogais()">Contar</button>
+        <span id="resultadoVogais" class="res"></span>
+    </section>
+
+    <section>
+        <h2>2) Calcular Fatorial</h2>
+        <input type="number" id="inputFatorial" placeholder="Ex: 5">
+        <button onclick="executarFatorial()">Calcular</button>
+        <span id="resultadoFatorial" class="res"></span>
+    </section>
+
+    <section>
+        <h2>3) Conversor de Temperatura (C → F)</h2>
+        <input type="number" id="inputCelsius" placeholder="Graus Celsius">
+        <button onclick="executarConversao()">Converter</button>
+        <span id="resultadoTemp" class="res"></span>
+    </section>
+
+    <section>
+        <h2>4 e 5) Média e Pares (Array)</h2>
+        <p>Insira números separados por vírgula (ex: 1, 2, 3, 4):</p>
+        <input type="text" id="inputArray" placeholder="1, 2, 10, 15">
+        <button onclick="executarArray()">Processar Array</button>
+        <div style="margin-top: 10px;">
+            <span id="resultadoMedia" class="res"></span><br>
+            <span id="resultadoPares" class="res"></span>
+        </div>
+    </section>
+
+    <script>
+        // --- FUNÇÕES DE LÓGICA (O "Cérebro") ---
+
+        function somar(a, b) {
+            return a + b;
+        }
+
+        function contarVogais(texto) {
+            // O match(/[aeiou]/gi) busca todas as vogais, 'g' global e 'i' case-insensitive
+            const vogaisEncontradas = texto.match(/[aeiouà-ú]/gi);
+            return vogaisEncontradas ? vogaisEncontradas.length : 0;
+        }
+
+        function fatorial(n) {
+            if (n < 0) return "Erro: número deve ser positivo";
+            if (n === 0 || n === 1) return 1;
+            return n * fatorial(n - 1);
+        }
+
+        function celsiusParaFahrenheit(c) {
+            return (c * 9/5) + 32;
+        }
+
+        function calcularMedia(array) {
+            if (array.length === 0) return 0;
+            const soma = array.reduce((acc, val) => acc + val, 0);
+            return (soma / array.length).toFixed(2);
+        }
+
+        function apenasPares(array) {
+            return array.filter(num => num % 2 === 0);
+        }
+
+        // --- FUNÇÕES DE INTERFACE (O "Músculo" que liga o HTML ao JS) ---
+
+        function executarSoma() {
+            const n1 = Number(document.getElementById("num1").value);
+            const n2 = Number(document.getElementById("num2").value);
+            const res = somar(n1, n2);
+            document.getElementById("resultadoSoma").textContent = "Resultado: " + res;
+        }
+
+        function executarVogais() {
+            const texto = document.getElementById("inputTexto").value;
+            const res = contarVogais(texto);
+            document.getElementById("resultadoVogais").textContent = "Vogais: " + res;
+        }
+
+        function executarFatorial() {
+            const n = Number(document.getElementById("inputFatorial").value);
+            const res = fatorial(n);
+            document.getElementById("resultadoFatorial").textContent = "Fatorial: " + res;
+        }
+
+        function executarConversao() {
+            const c = Number(document.getElementById("inputCelsius").value);
+            const f = celsiusParaFahrenheit(c);
+            document.getElementById("resultadoTemp").textContent = f + " °F";
+        }
+
+        function executarArray() {
+            // Transforma o texto "1,2,3" em um array de números [1, 2, 3]
+            const input = document.getElementById("inputArray").value;
+            const arr = input.split(',').map(num => Number(num.trim()));
+
+            const media = calcularMedia(arr);
+            const pares = apenasPares(arr);
+
+            document.getElementById("resultadoMedia").textContent = "Média: " + media;
+            document.getElementById("resultadoPares").textContent = "Apenas Pares: [" + pares + "]";
+        }
+    </script>
+</body>
+</html>
